@@ -1,0 +1,18 @@
+# DVWA session cookie jar used during setup (contains a live PHPSESSID)
+.dvwa_cookies.txt
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/*.fls
+report/*.fdb_latexmk
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+tools/

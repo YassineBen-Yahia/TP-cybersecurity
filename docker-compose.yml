@@ -1,0 +1,39 @@
+# DVWA lab stack — for authorised local security testing only.
+# Brings up DVWA (web) + MariaDB (database) on an isolated network.
+# Web UI is bound to localhost only (127.0.0.1) so the deliberately
+# vulnerable app is never exposed to your LAN.
+#
+# Usage:
+#   docker compose up -d
+#   open http://127.0.0.1:4280  (login admin / password, then "Create / Reset Database")
+#   docker compose down -v       (stop and wipe)
+
+services:
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    container_name: dvwa
+    depends_on:
+      - db
+    environment:
+      - DB_SERVER=db
+      - DB_DATABASE=dvwa
+      - DB_USERNAME=dvwa
+      - DB_PASSWORD=p@ssw0rd
+    ports:
+      - "127.0.0.1:4280:80"
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10
+    container_name: dvwa-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=dvwa
+      - MYSQL_DATABASE=dvwa
+      - MYSQL_USER=dvwa
+      - MYSQL_PASSWORD=p@ssw0rd
+    restart: unless-stopped
+    volumes:
+      - dvwa-db-data:/var/lib/mysql
+
+volumes:
+  dvwa-db-data:
