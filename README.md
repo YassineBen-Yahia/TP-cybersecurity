@@ -40,11 +40,9 @@ docker compose up -d
 #    http://127.0.0.1:4280  ->  login admin / password
 #    then click "Create / Reset Database" on the setup page
 
-# 3. (optional) Reproduce all screenshots
-pip install playwright
-python tools/capture_screenshots.py
 
-# 4. Tear down (wipes the database volume)
+
+# 3. Tear down (wipes the database volume)
 docker compose down -v
 ```
 
