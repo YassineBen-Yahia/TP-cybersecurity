@@ -81,8 +81,6 @@ All **15 DVWA vulnerability modules** are documented here. Each folder holds the
 ```
 .
 ├── docker-compose.yml          # DVWA + MariaDB lab stack
-├── tools/
-│   └── capture_screenshots.py  # Playwright attack+screenshot automation
 ├── report/
 │   └── dvwa-report.tex         # full LaTeX report (compile to PDF)
 ├── <vulnerability>/
