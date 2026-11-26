@@ -76,15 +76,7 @@ All **15 DVWA vulnerability modules** are documented here. Each folder holds the
 
 ---
 
-## Full Report
 
-A complete LaTeX writeup of the whole engagement is in [`report/dvwa-report.tex`](./report/dvwa-report.tex). Compile it to PDF with any LaTeX engine, e.g.:
-
-```bash
-pdflatex report/dvwa-report.tex      # or: tectonic report/dvwa-report.tex
-```
-
----
 
 ## Repository Layout
 
